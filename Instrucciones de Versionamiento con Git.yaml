@@ -1,0 +1,104 @@
+Instrucciones de Versionamiento con Git
+
+# ================================================================
+# PASO 1: Inicializar el repositorio Git local
+# Ejecutar en la raiz del proyecto (donde esta el pom.xml)
+# ================================================================
+git init
+
+# ================================================================
+# PASO 2: Crear el archivo .gitignore
+# Excluye archivos generados y credenciales sensibles
+# ================================================================
+cat > .gitignore << 'EOF'
+# Archivos compilados de Maven
+target/
+*.class
+
+# Archivos de IDEs
+.idea/
+*.iml
+.eclipse/
+.settings/
+.classpath
+.project
+*.ipr
+*.iws
+
+# Logs de la aplicacion
+logs/
+*.log
+
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db
+
+# Variables de entorno sensibles (NUNCA versionar)
+.env
+application-prod.properties
+
+# Archivos temporales
+*.tmp
+*.swp
+EOF
+
+# ================================================================
+# PASO 3: Agregar todos los archivos del proyecto al staging area
+# ================================================================
+git add .
+
+# ================================================================
+# PASO 4: Verificar que los archivos esten listos para el commit
+# ================================================================
+git status
+
+# ================================================================
+# PASO 5: Realizar el primer commit con un mensaje descriptivo
+# Convencion: tipo(ambito): descripcion breve en imperativo
+# ================================================================
+git commit -m "feat(inventario): implementar modulo CRUD de Gestion de Productos
+
+- Agrega entidad JPA Producto con validaciones Jakarta
+- Implementa ProductoRepository con consultas personalizadas
+- Desarrolla ProductoService e implementacion con @Transactional
+- Crea ProductoController con rutas MVC completas (CRUD + busqueda)
+- Agrega vistas Thymeleaf: lista.html y formulario.html
+- Configura persistencia MySQL en application.properties
+- Estructura Maven con Spring Boot 3.2.0 y Java 17
+
+Actividad: GA7-220501096-AA3-EV01 | SENA
+Proyecto: TiendaCerca - Sistema de gestion para tiendas de barrio"
+
+# ================================================================
+# PASO 6: Agregar repositorio remoto (GitHub / GitLab / Bitbucket)
+# Reemplazar la URL con la del repositorio remoto real
+# ================================================================
+git remote add origin https://github.com/tu-usuario/tiendacerca.git
+
+# ================================================================
+# PASO 7: Establecer la rama principal y subir el codigo
+# ================================================================
+git branch -M main
+git push -u origin main
+
+# ================================================================
+# COMANDOS UTILES PARA EL FLUJO DE TRABAJO DIARIO
+# ================================================================
+
+# Ver historial de commits
+git log --oneline --graph --all
+
+# Crear una nueva rama para una funcionalidad
+git checkout -b feature/modulo-ventas
+
+# Ver diferencias antes de hacer commit
+git diff
+
+# Agregar solo archivos modificados (no nuevos)
+git add -u
+
+# Commit rapido
+git commit -m "fix(inventario): corregir validacion de stock negativo"
+
+# Actualizar desde el repositorio remoto
+git pull origin main
